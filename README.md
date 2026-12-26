@@ -29,6 +29,57 @@ Beyond traditional chatbot functionality, SupportFlow AI aims to provide an exte
 
 The goal is to help businesses automate repetitive support operations while maintaining reliable, context-aware customer experiences.
 
+
+## Project Overview
+
+<p align="center">
+  <img src=".github/images/SupportFlow%20AI%20README%20Overview.png"
+       alt="SupportFlow AI README Overview"
+       width="100%" />
+</p>
+
+<p align="center">
+  <img src=".github/images/SupportFlow%20AI%20Platform%20Overview.png"
+       alt="SupportFlow AI Platform Overview"
+       width="100%" />
+</p>
+
+<p align="center">
+  <img src=".github/images/SupportFlow%20AI%20Documentation%20Overview.png"
+       alt="SupportFlow AI Documentation Overview"
+       width="100%" />
+</p>
+
+## Screenshots
+
+### 1. Customer Support Portal
+
+![Customer Support Portal](.github/images/1.png)
+
+### 2. Agent Dashboard
+
+![Agent Dashboard](.github/images/2.png)
+
+### 3. Conversation Management
+
+![Conversation Management](.github/images/3.png)
+
+### 4. Workflow Builder
+
+![Workflow Builder](.github/images/4.png)
+
+### 5. AI Lead Capture
+
+![AI Lead Capture](.github/images/5.png)
+
+
+![README Overview](.github/images/readme-overview.png)
+
+![Platform Overview](.github/images/platform-overview.png)
+
+![Documentation Overview](.github/images/documentation-overview.png)
+
+
 ### Why SupportFlow AI?
 
 Traditional customer support platforms often separate AI chatbots, workflow automation, lead management, and human-agent operations into disconnected systems.
