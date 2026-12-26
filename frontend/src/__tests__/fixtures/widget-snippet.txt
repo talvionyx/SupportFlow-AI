@@ -1,0 +1,5 @@
+<script>
+  window.supportflowaiId = '{widget_id}';
+  window.supportflowaiBaseUrl = '{api_url}';
+</script>
+<script src="{loader_origin}/webclient/supportflowai.min.js"></script>

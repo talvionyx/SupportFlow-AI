@@ -1,0 +1,79 @@
+<!--
+Copyright 2024-2026 SupportFlowAI
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+
+<script setup lang="ts">
+/**
+ * The agent page's widget preview: the widget's own panel (AgentPanelPreview) with
+ * the agent's photo, or its orb, as visitors get them.
+ */
+import { computed, onMounted, ref } from 'vue'
+import type { AgentCustomization } from '@/types/agent'
+import { resolveUploadUrl } from '@/config/api'
+import { orbSvgDataUri } from '@/utils/orb'
+import { useFeatureLock } from '@/composables/useFeatureLock'
+import { helpCenterReaderService } from '@/services/helpCenterReader'
+import AgentPanelPreview from './AgentPanelPreview.vue'
+
+const props = defineProps<{
+    customization: AgentCustomization
+    agentName: string
+    agentId: string
+    // Seed for the fallback orb; pass the agent slug so it matches the list and
+    // detail header. Falls back to agentName when not given.
+    orbSeed?: string
+    // The chat window size chosen in Placement; the default window when not given.
+    windowWidth?: number
+    windowHeight?: number
+}>()
+
+// Quick actions are a paid plan's: on Free the server serves none, so neither does
+// the preview (they stay saved in the form). The editor's own lock decides.
+const { isLocked } = useFeatureLock()
+const shown = computed<AgentCustomization>(() =>
+    isLocked('quick-actions') ? { ...props.customization, quick_actions: [] } : props.customization)
+
+// The agent's photo, or the orb seeded off orbSeed (the agent slug) so it matches
+// the detail header and the list. Absolute S3/CDN URLs pass through (the API signs
+// photo_url itself); local paths resolve against the runtime API origin.
+const photoUrl = computed(() =>
+    !props.customization.photo_url
+        ? orbSvgDataUri(props.orbSeed || props.agentName, props.customization.customization_metadata?.orb_variant)
+        : resolveUploadUrl(props.customization.photo_url))
+
+// The help center row shows as visitors get it: only while the site is public
+const helpCenterUrl = ref<string | null>(null)
+onMounted(async () => {
+    try {
+        helpCenterUrl.value = await helpCenterReaderService.getSiteUrl()
+    } catch {
+        // The preview just leaves the row out
+        helpCenterUrl.value = null
+    }
+})
+</script>
+
+<template>
+    <AgentPanelPreview
+        :customization="shown"
+        :agent-id="agentId"
+        :agent-name="agentName"
+        :photo-url="photoUrl"
+        :window-width="windowWidth"
+        :window-height="windowHeight"
+        :help-center-url="helpCenterUrl"
+    />
+</template>
